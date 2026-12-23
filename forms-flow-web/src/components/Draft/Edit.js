@@ -111,8 +111,8 @@ const View = React.memo((props) => {
   } = props;
   const dispatch = useDispatch();
 
-  const saveDraft = (payload, exitType = exitType) => {
-    if (exitType === "SUBMIT") return;
+  const saveDraft = (payload, submissionExitType = exitType.current) => {
+    if (submissionExitType === "SUBMIT") return;
     let dataChanged = !isEqual(payload.data, lastUpdatedDraft.data);
     if (draftSubmission?.id) {
       if (String(draftSubmission?.id) !== String(draftId)) return;
@@ -121,7 +121,7 @@ const View = React.memo((props) => {
         if (!showNotification) setShowNotification(true);
         dispatch(
           draftUpdate(payload, draftSubmission?.id, (err) => {
-            if (exitType === "UNMOUNT" && !err) {
+            if (submissionExitType === "UNMOUNT" && !err) {
               toast.success(t("Submission saved to draft."));
               dispatch(setDraftDetail(null));
             }
