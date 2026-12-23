@@ -5,13 +5,13 @@
   "main": "index.js",
   "scripts": {
     "analyze": "source-map-explorer 'build/static/js/*.js'",
-    "start": "react-scripts start",
-    "build": "GENERATE_SOURCEMAP=false react-scripts --max_old_space_size=6144 build",
-    "winBuild": "set \"GENERATE_SOURCEMAP=false\" && react-scripts build",
+    "start": "craco start",
+    "build": "GENERATE_SOURCEMAP=false craco build",
+    "winBuild": "set \"GENERATE_SOURCEMAP=false\" && craco build",
     "eject": "react-scripts eject",
-    "test": "react-scripts test --detectOpenHandles --silent",
+    "test": "craco test --detectOpenHandles --silent",
     "preinstall": "npx npm-force-resolutions",
-    "coverage": "react-scripts test --coverage --watchAll=false",
+    "coverage": "craco test --coverage --watchAll=false",
     "lint": "eslint src --no-fix --max-warnings 0"
   },
   "jest": {
@@ -28,11 +28,16 @@
   },
   "license": "MIT",
   "devDependencies": {
+    "@babel/eslint-parser": "^7.29.20",
+    "@craco/craco": "^7.1.0",
     "@testing-library/jest-dom": "^5.14.1",
     "@testing-library/react": "^12.1.1",
+    "ajv": "^8.20.0",
     "bootstrap": "4.6.0",
+    "buffer": "^6.0.3",
     "msw": "^0.36.0",
-    "redux-mock-store": "^1.5.4"
+    "redux-mock-store": "^1.5.4",
+    "stream-browserify": "^3.0.0"
   },
   "dependencies": {
     "@bcgov/bc-sans": "^1.0.1",
@@ -44,6 +49,7 @@
     "@ronchalant/react-loading-overlay": "^1.1.0",
     "@snowplow/browser-plugin-link-click-tracking": "^3.23.0",
     "@snowplow/browser-tracker": "^3.23.0",
+    "@stomp/stompjs": "^7.5.0",
     "@wojtekmaj/react-daterange-picker": "^3.1.0",
     "axios": "^0.21.4",
     "bpmn-js": "^13.2.2",
@@ -88,7 +94,7 @@
     "react-loading-overlay": "^1.0.1",
     "react-redux": "^7.2.4",
     "react-router-dom": "^5.1.2",
-    "react-scripts": "^4.0.3",
+    "react-scripts": "^5.0.1",
     "react-select": "^3.2.0",
     "react-toastify": "^7.0.4",
     "recharts": "^1.8.5",
@@ -98,7 +104,6 @@
     "sass": "^1.32.13",
     "sockjs-client": "^1.5.1",
     "source-map-explorer": "^2.5.2",
-    "stompjs": "^2.3.3",
     "ws": "^7.4.6"
   },
   "resolutions": {
