@@ -85,6 +85,8 @@ is mentioned on the [link](../forms-flow-idm/keycloak/README.md#create-forms-flo
 
 *NOTE: Use --build command with the start command to reflect any future **.env** changes eg : `docker-compose up --build -d`*
 
+For debugging with readable, unminified JavaScript and source maps, run `npm run debug-build`. The dev environment's CD workflow uses this build; test and production builds remain minified. Debug builds include source maps and are much larger than normal production builds, so do not use them in production.
+
 #### To stop the application
    * Run `docker-compose stop` to stop.
 
@@ -129,4 +131,3 @@ is mentioned on the [link](../forms-flow-idm/keycloak/README.md#create-forms-flo
 | `customSubmitDone` | <li>Used in the create form page</li><li>Triggered for button components</li><li>Similar to submit button to implement custom logic</li> |<li>type:The configured event type</li>|form.emit('customEvent', {type: "customSubmitDone"}); |
 | `actionComplete` | <li>Triggered for button components</li> |<li>type:The configured event type</li><li>component:The component json</li><li>actionType: Form submit action values</li> | form.emit('customEvent', { type: "actionComplete",    component: component, actionType: actionType }); |
 | `cancelSubmission` | <li>Used in the create form page</li><li>Triggered for button components</li><li>Used for Canceling current submission and goin back to Form List Page</li> |<li>type:The configured event type</li>|form.emit('customEvent', {type: "cancelSubmission"}); |
-

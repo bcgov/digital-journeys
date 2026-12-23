@@ -147,6 +147,8 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           file: ${{ env.APP_NAME }}/${{ env.DOCKER_FILE_NAME }}
+          build-args: |
+            DEBUG_BUILD=${{ env.ENVIRONMENT == 'dev' && 'true' || 'false' }}
 
   # ##################################### Deployment #####################################
   apply-deployment:

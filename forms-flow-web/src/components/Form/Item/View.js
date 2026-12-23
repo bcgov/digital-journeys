@@ -215,8 +215,8 @@ const View = React.memo((props) => {
    * Compares the current form data and last saved data
    * Draft is updated only if the form is updated from the last saved form data.
    */
-  const saveDraft = (payload, exitType = exitType) => {
-    if (exitType === "SUBMIT") return;
+  const saveDraft = (payload, submissionExitType = exitType.current) => {
+    if (submissionExitType === "SUBMIT") return;
     let dataChanged = !isEqual(payload.data, lastUpdatedDraft.data);
     // check if draftsave is disebled in form or not
     if (
@@ -230,7 +230,7 @@ const View = React.memo((props) => {
         setDraftSaved(false);
         dispatch(
           draftUpdateMethod(payload, draftSubmissionId, (err) => {
-            if (exitType === "UNMOUNT" && !err && isAuthenticated) {
+            if (submissionExitType === "UNMOUNT" && !err && isAuthenticated) {
               if (!getUserRolePermission(userRoles, ANONYMOUS_USER)) {
                 toast.success(t("Submission saved to draft."));
               }

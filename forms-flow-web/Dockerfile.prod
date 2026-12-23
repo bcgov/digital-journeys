@@ -20,7 +20,8 @@ COPY package.json /app/package.json
 # TODO: fix peer dependency issues
 RUN npm install --legacy-peer-deps
 COPY . /app/
-RUN npm run build
+ARG DEBUG_BUILD=false
+RUN if [ "$DEBUG_BUILD" = "true" ]; then npm run debug-build; else npm run build; fi
 
 FROM nginx:1.31.9 as production-stage
 
