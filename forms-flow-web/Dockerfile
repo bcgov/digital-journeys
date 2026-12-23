@@ -5,6 +5,7 @@ FROM node:22.24.0-alpine3.25
 WORKDIR /app
 # add `/app/node_modules/.bin` to $PATH
 ENV PATH /app/node_modules/.bin:$PATH
+ENV NODE_OPTIONS=--openssl-legacy-provider
 
 RUN apk update && apk upgrade && \
     apk add --no-cache bash git openssh lsyncd
