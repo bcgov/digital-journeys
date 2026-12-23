@@ -363,6 +363,10 @@ module.exports = (router) => {
       res.setHeader('x-jwt-token', res.token);
     }
 
+    if (req.token.external && req.url.split('?')[0] === '/current') {
+      return res.json(req.token.user);
+    }
+
     // Duplicate the current request get the users information.
     const childReq = util.createSubRequest(req);
     if (!childReq) {
