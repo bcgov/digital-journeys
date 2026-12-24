@@ -18,11 +18,21 @@ const selectApplicationCreateAPI = (
   isDraftCreated,
   isDraftEnabled
 ) => {
-  if (isDraftEnabled && isDraftCreated) {
-    return isAuthenticated ? draftSubmit : publicDraftSubmit;
-  }
+  let useDraftSubmission = isAuthenticated && isDraftEnabled && isDraftCreated;
+  let useApplicationCreate =
+    isAuthenticated && !isDraftEnabled && !isDraftCreated;
+  let usePublicApplicationCreate =
+    !isAuthenticated && !isDraftEnabled && !isDraftCreated;
+  let usePublicDraftSubmit =
+    !isAuthenticated && isDraftEnabled && isDraftCreated;
+  let selection = null;
 
-  return isAuthenticated ? applicationCreate : publicApplicationCreate;
+  if (useDraftSubmission) selection = draftSubmit;
+  if (useApplicationCreate) selection = applicationCreate;
+  if (usePublicApplicationCreate) selection = publicApplicationCreate;
+  if (usePublicDraftSubmit) selection = publicDraftSubmit;
+
+  return selection;
 };
 
 export default selectApplicationCreateAPI;
