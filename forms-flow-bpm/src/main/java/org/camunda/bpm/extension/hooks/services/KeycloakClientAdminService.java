@@ -24,10 +24,10 @@ public class KeycloakClientAdminService {
     mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
     ContextResolver<ObjectMapper> mapperResolver = type -> mapper;
-
-    return ResteasyClientBuilder.newBuilder()
-      .register(mapperResolver)
-      .build();
+    ResteasyClientBuilder clientBuilder =
+      (ResteasyClientBuilder) ResteasyClientBuilder.newBuilder();
+    clientBuilder.register(mapperResolver);
+    return clientBuilder.build();
   }
 
   public static Keycloak getInstance(String keycloakUrl, String keycloakRealm, 
