@@ -19,14 +19,26 @@ public class KeycloakClientAdminService {
   public KeycloakClientAdminService() {
   }
 
+  private static class KeycloakObjectMapperResolver implements ContextResolver<ObjectMapper> {
+    private final ObjectMapper mapper;
+
+    private KeycloakObjectMapperResolver(ObjectMapper mapper) {
+      this.mapper = mapper;
+    }
+
+    @Override
+    public ObjectMapper getContext(Class<?> type) {
+      return mapper;
+    }
+  }
+
   private static ResteasyClient createKeycloakRestClient() {
     ObjectMapper mapper = new ObjectMapper();
     mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
-    ContextResolver<ObjectMapper> mapperResolver = type -> mapper;
     ResteasyClientBuilder clientBuilder =
       (ResteasyClientBuilder) ResteasyClientBuilder.newBuilder();
-    clientBuilder.register(mapperResolver);
+    clientBuilder.register(new KeycloakObjectMapperResolver(mapper));
     return clientBuilder.build();
   }
 
